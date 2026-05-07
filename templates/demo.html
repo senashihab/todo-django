@@ -1,0 +1,20 @@
+<html>
+    <head>
+        <title>Dcoument</title>
+    </head>
+    <body>
+        <form method='POST'>
+            {% csrf_token %}
+            <label for="">title</label>
+            <input type="text" name='title'>
+             <label for="">Description</label>
+            <input type="text" name='descriptoin'>
+            <button type="submit">submit</button>
+        </form>
+        <div>
+            {% for i in tasks %}
+                <hi>{{i.title}}</hi>
+                <p>{{i.description}}</p>
+            {% endfor %}
+    </body>
+</html>

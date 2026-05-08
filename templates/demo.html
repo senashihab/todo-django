@@ -1,20 +1,148 @@
-<html>
-    <head>
-        <title>Dcoument</title>
-    </head>
-    <body>
-        <form method='POST'>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do App</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            font-family: 'Poppins', sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .container{
+            width: 100%;
+            max-width: 700px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            text-align: center;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .subtitle{
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        form{
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        input{
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        button{
+            padding: 12px 18px;
+            border: none;
+            background: #007bff;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover{
+            background: #0056b3;
+        }
+
+        .task-card{
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            background: #fafafa;
+        }
+
+        .task-card h2{
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: #222;
+        }
+
+        .task-card p{
+            color: #555;
+        }
+
+        @media(max-width:600px){
+
+            form{
+                flex-direction: column;
+            }
+
+            button{
+                width: 100%;
+            }
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>To Do App</h1>
+        <p class="subtitle">Manage your daily tasks</p>
+
+        <form action="" method="POST">
+
             {% csrf_token %}
-            <label for="">title</label>
-            <input type="text" name='title'>
-             <label for="">Description</label>
-            <input type="text" name='descriptoin'>
-            <button type="submit">submit</button>
+
+            <input 
+            type="text" 
+            placeholder="Enter task title"
+            name="title">
+
+            <input 
+            type="text"
+            placeholder="Enter task description"
+            name="description">
+
+            <button type="submit">Add Task</button>
+
         </form>
-        <div>
-            {% for i in tasks %}
-                <hi>{{i.title}}</hi>
-                <p>{{i.description}}</p>
-            {% endfor %}
-    </body>
+
+        {% for i in tasks %}
+
+        <div class="task-card">
+
+            <h2>{{i.title}}</h2>
+
+            <p>{{i.description}}</p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</body>
 </html>

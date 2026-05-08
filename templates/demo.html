@@ -144,10 +144,25 @@
         {% for i in tasks %}
 
         <div class="task-card">
+            {% if i.completed %}
+            <h2>
+                <i class="fa-solid fa-circle-check icon"></i>
+                <strike>{{i.title}}</strike>
+            </h2>
+            
+            {% else %}
+            <h2>
+                <i class = "fa-solid fa-circle-check icon"></i>
+                {{i.title}}
+            </h2>
+            <p>
+                {{i.description}}
+            </p>
+            {% endif %}
 
-            <h2>{{i.title}}</h2>
-
-            <p>{{i.description}}</p>
+            <a href="/update/{{i.id}}">
+                <button class="Update-btn">Update</button>
+            </a>
 
             <a href="/delete/{{i.id}}">
                 <button class="delete-btn">Delete</button>

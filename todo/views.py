@@ -28,3 +28,9 @@ def delete(request, id):
     data.delete()
 
     return redirect('/')
+
+def update(request, id):
+    tasks=task.objects.filter(id=id).first()
+    tasks.completed=not tasks.completed
+    tasks.save()
+    return redirect('/')

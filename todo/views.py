@@ -20,3 +20,11 @@ def index(request):
         return redirect('/')
 
     return render(request, 'demo.html', {'tasks': tasks})
+
+
+def delete(request, id):
+
+    data = task.objects.get(id=id)
+    data.delete()
+
+    return redirect('/')

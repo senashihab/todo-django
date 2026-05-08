@@ -89,6 +89,17 @@
 
         .task-card p{
             color: #555;
+            margin-bottom: 10px;
+        }
+
+        .delete-btn{
+            background: red;
+            padding: 8px 14px;
+            font-size: 14px;
+        }
+
+        .delete-btn:hover{
+            background: darkred;
         }
 
         @media(max-width:600px){
@@ -137,6 +148,10 @@
             <h2>{{i.title}}</h2>
 
             <p>{{i.description}}</p>
+
+            <a href="/delete/{{i.id}}">
+                <button class="delete-btn">Delete</button>
+            </a>
 
         </div>
 
